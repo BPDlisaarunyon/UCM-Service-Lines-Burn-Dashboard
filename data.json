@@ -2,7 +2,7 @@
   "campaign": "2026 UCM Service Lines Campaigns",
   "totalBudget": 2071000,
   "scopeEnd": "2027-06-30",
-  "lastUpdated": "2026-10-18",
+  "lastUpdated": "2026-12-02",
   "projects": [
     {
       "id": "26-UCMC-034",
@@ -34,7 +34,7 @@
     {
       "id": "26-UCMC-061",
       "name": "UChicago Service Lines - Market Assessment Tool Trial",
-      "type": "Analytics: Reporting",
+      "type": "DS&A: Analytics & Reporting",
       "status": "In Progress",
       "budget": 36000.0,
       "lifecycle": "active",
