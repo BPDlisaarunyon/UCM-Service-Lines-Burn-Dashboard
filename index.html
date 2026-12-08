@@ -229,10 +229,6 @@
   .av-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
   .av-tag { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--series-1); background: color-mix(in srgb, var(--series-1) 14%, transparent); padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; }
 
-  .footnote { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
-  .footnote b { color: var(--text-secondary); }
-  .foot-card { background: transparent; border: 1px dashed var(--border); }
-
   .section-title-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
   .count-chip {
     font-size: 11px; color: var(--text-muted); background: var(--page-plane); border: 1px solid var(--border);
@@ -392,12 +388,6 @@
           <tbody id="completedBody"></tbody>
         </table>
       </div>
-
-      <div class="card foot-card footnote">
-        <b>Scope of this dashboard:</b> pulls only the campaign named above from the daily Projects Report export, using each project's Current Total Budget. Which bucket a project falls into — Active, Completed, Added Value, or excluded entirely (media buys/labor, zero-investment admin rows) — is set by rules built into the dashboard's update script, based on project type and ID. <span id="excludedNote"></span>
-        <br><br>
-        <b>This dashboard updates itself:</b> the daily Projects Report export is routed by Zapier into this repository, a GitHub Action re-reads it and rebuilds <code>data.json</code>, and this page re-fetches that file on every load. Nothing here needs manual edits.
-      </div>
     `;
     document.getElementById('themeToggle').addEventListener('click', () => {
       const root = document.documentElement;
@@ -421,11 +411,6 @@
       document.getElementById('warnHeadline').textContent =
         `${cfg.warnings.length} row(s) in this campaign couldn't be classified and were left off this dashboard:`;
       document.getElementById('warnList').innerHTML = cfg.warnings.map(w => `<li>${w}</li>`).join('');
-    }
-
-    if (typeof cfg.excludedCount === 'number') {
-      document.getElementById('excludedNote').textContent =
-        ` ${cfg.excludedCount} row(s) are currently marked Exclude (totaling ${fmt$(cfg.excludedBudget || 0)}) and are not part of the burn calculation.`;
     }
 
     const burnable = PROJECTS.filter(p => !p.addedValue);
