@@ -7,6 +7,12 @@
       "current": true
     },
     {
+      "id": "2026-12-28",
+      "label": "December 28, 2026",
+      "file": "data/history/2026-12-28.json",
+      "current": false
+    },
+    {
       "id": "2026-12-27",
       "label": "December 27, 2026",
       "file": "data/history/2026-12-27.json",
