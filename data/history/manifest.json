@@ -7,6 +7,12 @@
       "current": true
     },
     {
+      "id": "2027-01-02",
+      "label": "January 2, 2027",
+      "file": "data/history/2027-01-02.json",
+      "current": false
+    },
+    {
       "id": "2027-01-01",
       "label": "January 1, 2027",
       "file": "data/history/2027-01-01.json",
